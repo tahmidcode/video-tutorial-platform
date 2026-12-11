@@ -1,0 +1,47 @@
+{
+  "name": "video-tutorial-platform",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "nodemon server/server.js",
+    "start:all": "concurrently \"npm run server\" \"npm run dev\"",
+    "seed": "node server/seed.js",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "axios": "^1.21.0",
+    "bcryptjs": "^3.0.3",
+    "bootstrap-icons": "^1.13.2",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "falling-leaves": "^0.1.0",
+    "framer-motion": "^14.14.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.84.0",
+    "mongodb": "^7.8.0",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.6",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.13.0",
+    "nodemon": "^3.1.14",
+    "vite": "^8.3.5"
+  }
+}

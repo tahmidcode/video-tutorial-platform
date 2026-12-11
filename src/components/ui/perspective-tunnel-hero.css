@@ -1,0 +1,51 @@
+/* Scoped to this component. Inherits the existing light/dark --nm-* tokens. */
+.vl-hero { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); min-height: 470px; isolation: isolate; }
+.vl-hero__copy { position: relative; z-index: 2; padding: clamp(28px, 3.5vw, 54px) 12px clamp(28px, 3.5vw, 54px) clamp(24px, 3vw, 46px); align-self: center; }
+.vl-hero__eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 7px; font-size: 10px; line-height: 1.2; letter-spacing: .075em; font-weight: 600; }
+.vl-hero h2 { margin: 22px 0 0; font-size: clamp(30px, 3.05vw, 46px); line-height: 1.16; font-weight: 800; letter-spacing: -.045em; color: var(--nm-text); }
+.vl-hero h2 > span { display: block; color: var(--nm-violet-text); }
+.vl-hero__description { max-width: 360px; margin: 19px 0 0; font-size: 13px; line-height: 1.9; color: var(--nm-text-secondary); }
+.vl-hero__cta { margin-top: 26px; display: inline-flex; align-items: center; gap: 18px; padding: 13px 18px; font-size: 12px; text-decoration: none; }
+.vl-hero__cta svg { transition: transform .2s; }
+.vl-hero__cta:hover svg { transform: translateX(3px); }
+.vl-hero__note { display: flex; align-items: center; gap: 7px; margin-top: 22px; font-size: 10px; color: var(--nm-text-secondary); }
+.vl-hero__note > span { width: 5px; height: 5px; border-radius: 50%; background: var(--nm-violet-text); }
+.vl-hero__visual { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.vl-hero__visual::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 55% 48%, var(--nm-accent-soft), transparent 70%); }
+.vl-hero__visual-label { position: relative; z-index: 2; display: flex; align-items: center; gap: 7px; padding: 23px 26px 0 16px; color: var(--nm-text-secondary); font: 8px/1.4 ui-monospace, monospace; letter-spacing: .1em; }
+.vl-hero__live-dot { width: 5px; height: 5px; background: var(--nm-violet-text); border-radius: 50%; box-shadow: 0 0 0 4px var(--nm-accent-soft); }
+.vl-hero__label-number { margin-left: auto; white-space: nowrap; opacity: .75; }
+.vl-tunnel { position: relative; flex: 1; min-height: 345px; width: 100%; perspective: 850px; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.vl-tunnel:focus-visible { outline: 2px solid var(--nm-violet-text); outline-offset: -6px; border-radius: 16px; }
+.vl-tunnel__grid { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(var(--nm-violet-text) .7px, transparent .7px); background-size: 22px 22px; opacity: .14; mask-image: radial-gradient(ellipse, black 15%, transparent 70%); }
+.vl-tunnel__ring { position: absolute; left: 50%; top: 50%; border: 1px solid var(--nm-accent-soft); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+.vl-tunnel__ring--one { width: 180px; height: 180px; }
+.vl-tunnel__ring--two { width: 300px; height: 300px; border-style: dashed; }
+.vl-tunnel__ring--three { width: 425px; height: 425px; opacity: .6; }
+.vl-tunnel__anchor { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.vl-tunnel__anchor > span { font: 7px ui-monospace, monospace; letter-spacing: .28em; color: var(--nm-violet-text); margin-bottom: 10px; }
+.vl-tunnel__anchor > strong { color: var(--nm-text); font-size: clamp(22px, 2.4vw, 34px); line-height: 1.08; letter-spacing: -.05em; font-weight: 800; }
+.vl-tunnel__anchor em { font-style: normal; color: var(--nm-violet-text); }
+.vl-tunnel__plane { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.vl-tunnel-card { position: absolute; left: 50%; top: 50%; aspect-ratio: 4 / 5; will-change: transform; }
+.vl-tunnel-card__surface { width: 100%; height: 100%; position: relative; overflow: hidden; border-radius: 13px; background: var(--nm-bg-alt); box-shadow: 0 10px 26px #0003; border: 3px solid color-mix(in srgb, var(--nm-bg), white 20%); }
+.vl-tunnel-card img { position: relative; display: block; height: 100%; width: 100%; object-fit: cover; }
+.vl-tunnel-card__fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--nm-violet-text); background: linear-gradient(135deg, var(--nm-accent-soft), var(--nm-bg-alt)); }
+.vl-tunnel-card__caption { position: absolute; inset: 0; background: linear-gradient(transparent 38%, #100a24cc); display: flex; flex-direction: column; justify-content: flex-end; padding: 13px; gap: 5px; color: white; }
+.vl-tunnel-card__caption span { font: 6px/1.5 ui-monospace, monospace; letter-spacing: .11em; color: #e0d5f8; }
+.vl-tunnel-card__caption strong { font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: -.02em; }
+.vl-tunnel__controls { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 26px 22px 16px; padding-top: 12px; border-top: 1px solid var(--nm-accent-soft); }
+.vl-tunnel__controls p { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--nm-text-secondary); font-size: 8px; }
+.vl-tunnel__controls p > svg { color: var(--nm-violet-text); }
+.vl-tunnel__navigation { display: flex; align-items: center; gap: 8px; }
+.vl-tunnel__navigation button { display: grid; place-items: center; width: 25px; height: 25px; padding: 0; border: 1px solid var(--nm-accent-soft); border-radius: 50%; background: var(--nm-bg); color: var(--nm-text-secondary); cursor: pointer; }
+.vl-tunnel__navigation button:hover { background: var(--nm-accent-soft); color: var(--nm-violet-text); }
+.vl-tunnel__navigation button:disabled { opacity: .35; cursor: default; }
+.vl-tunnel__navigation input { width: 52px; height: 16px; accent-color: var(--nm-accent); cursor: pointer; }
+.vl-hero a:focus-visible, .vl-hero button:focus-visible, .vl-hero input:focus-visible { outline: 2px solid var(--nm-violet-text); outline-offset: 4px; }
+.vl-tunnel__reduced-note { margin: 0 20px 25px; font-size: 10px; color: var(--nm-text-secondary); text-align: center; }
+@media (min-width: 1500px) { .vl-hero { min-height: 500px; } }
+@media (max-width: 1100px) { .vl-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .vl-hero__label-number { display: none; } .vl-hero__copy { padding-left: 26px; } }
+@media (max-width: 900px) { .vl-hero { grid-template-columns: minmax(0, 1fr); } .vl-hero__copy { padding: 32px 28px 20px; } .vl-hero h2 { font-size: clamp(30px, 5vw, 40px); } .vl-hero__description { max-width: 440px; } .vl-hero__visual-label { padding-left: 28px; } .vl-tunnel { min-height: 330px; flex-basis: 330px; } .vl-tunnel__controls { margin-left: 28px; margin-right: 28px; } .vl-hero__visual { border-top: 1px solid var(--nm-accent-soft); } .vl-hero__note { margin-top: 17px; } }
+@media (max-width: 480px) { .vl-hero__copy { padding: 25px 19px; } .vl-hero h2 { font-size: clamp(25px, 7.5vw, 32px); } .vl-hero__description { font-size: 12px; } .vl-hero__eyebrow { font-size: 8px; } .vl-hero__note { font-size: 9px; } .vl-hero__visual-label { padding: 20px 18px 0; font-size: 7px; } .vl-tunnel { min-height: 290px; flex-basis: 290px; } .vl-tunnel__controls { margin-left: 18px; margin-right: 18px; } .vl-tunnel__controls p { font-size: 8px; width: 100%; } .vl-tunnel__navigation { width: 100%; justify-content: center; } .vl-tunnel__navigation input { flex: 1; max-width: 150px; } }
+@media (prefers-reduced-motion: reduce) { .vl-hero *, .vl-hero *::before, .vl-hero *::after { transition: none !important; animation: none !important; } .vl-tunnel-card { will-change: auto; } }

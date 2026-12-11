@@ -1,0 +1,339 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════
+   NEUMORPHISM THEME SYSTEM
+   ══════════════════════════════════════════════════════════ */
+
+/* ── Dark mode (default) ── */
+:root {
+  --nm-bg:            #2c2c3f;
+  --nm-bg-alt:        #33334a;
+  --nm-shadow-dark:   #222233;
+  --nm-shadow-light:  #3a3a55;
+  --nm-text:          #eaeaf4;
+  --nm-text-secondary:#9898b4;
+  --nm-text-muted:    #6a6a84;
+  --nm-accent:        #7c3aed;
+  --nm-accent-hover:  #6d28d9;
+  --nm-accent-soft:   rgba(124, 58, 237, 0.15);
+  --nm-violet-text:   #a78bfa;
+  --nm-emerald-text:  #34d399;
+  --nm-emerald-soft:  rgba(52, 211, 153, 0.12);
+  --nm-amber-text:    #fbbf24;
+  --nm-amber-soft:    rgba(251, 191, 36, 0.12);
+  --nm-blue-text:     #60a5fa;
+  --nm-blue-soft:     rgba(96, 165, 250, 0.12);
+  --nm-danger:        #f87171;
+  --nm-danger-soft:   rgba(248, 113, 113, 0.12);
+  --nm-success:       #4ade80;
+  --nm-success-soft:  rgba(74, 222, 128, 0.12);
+  --nm-overlay:       rgba(0, 0, 0, 0.65);
+}
+
+/* ── Light mode ── */
+.light {
+  --nm-bg:            #dde1e8;
+  --nm-bg-alt:        #d4d8e0;
+  --nm-shadow-dark:   #b0b5c0;
+  --nm-shadow-light:  #ffffff;
+  --nm-text:          #2d3748;
+  --nm-text-secondary:#4a5568;
+  --nm-text-muted:    #8898aa;
+  --nm-accent:        #7c3aed;
+  --nm-accent-hover:  #6d28d9;
+  --nm-accent-soft:   rgba(124, 58, 237, 0.10);
+  --nm-violet-text:   #7c3aed;
+  --nm-emerald-text:  #059669;
+  --nm-emerald-soft:  rgba(5, 150, 105, 0.10);
+  --nm-amber-text:    #d97706;
+  --nm-amber-soft:    rgba(217, 119, 6, 0.10);
+  --nm-blue-text:     #2563eb;
+  --nm-blue-soft:     rgba(37, 99, 235, 0.10);
+  --nm-danger:        #dc2626;
+  --nm-danger-soft:   rgba(220, 38, 38, 0.10);
+  --nm-success:       #16a34a;
+  --nm-success-soft:  rgba(22, 163, 74, 0.10);
+  --nm-overlay:       rgba(0, 0, 0, 0.40);
+}
+
+/* ══════════ BASE ══════════ */
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background-color: var(--nm-bg);
+  color: var(--nm-text);
+}
+
+/* Smooth theme transition (toggled briefly via JS) */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 0.4s ease,
+              box-shadow       0.4s ease,
+              color             0.3s ease,
+              border-color      0.3s ease !important;
+}
+
+/* ══════════ NEUMORPHIC SHADOWS ══════════ */
+
+.nm-raised {
+  background-color: var(--nm-bg);
+  box-shadow: 6px 6px 14px var(--nm-shadow-dark),
+              -6px -6px 14px var(--nm-shadow-light);
+}
+.nm-raised-sm {
+  background-color: var(--nm-bg);
+  box-shadow: 3px 3px 8px var(--nm-shadow-dark),
+              -3px -3px 8px var(--nm-shadow-light);
+}
+.nm-raised-lg {
+  background-color: var(--nm-bg);
+  box-shadow: 10px 10px 22px var(--nm-shadow-dark),
+              -10px -10px 22px var(--nm-shadow-light);
+}
+.nm-inset {
+  background-color: var(--nm-bg);
+  box-shadow: inset 3px 3px 7px var(--nm-shadow-dark),
+              inset -3px -3px 7px var(--nm-shadow-light);
+}
+.nm-flat {
+  background-color: var(--nm-bg);
+  box-shadow: none;
+}
+
+/* ── Buttons ── */
+.nm-btn {
+  background-color: var(--nm-bg);
+  box-shadow: 4px 4px 10px var(--nm-shadow-dark),
+              -4px -4px 10px var(--nm-shadow-light);
+  border: none;
+  color: var(--nm-text);
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.nm-btn:hover {
+  box-shadow: 5px 5px 12px var(--nm-shadow-dark),
+              -5px -5px 12px var(--nm-shadow-light);
+}
+.nm-btn:active {
+  box-shadow: inset 2px 2px 6px var(--nm-shadow-dark),
+              inset -2px -2px 6px var(--nm-shadow-light);
+  transform: scale(0.98);
+}
+.nm-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.nm-btn-accent {
+  background-color: var(--nm-accent);
+  box-shadow: 4px 4px 10px var(--nm-shadow-dark),
+              -4px -4px 10px var(--nm-shadow-light);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.nm-btn-accent:hover { background-color: var(--nm-accent-hover); }
+.nm-btn-accent:active {
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.3);
+  transform: scale(0.98);
+}
+.nm-btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.nm-btn-danger {
+  background-color: var(--nm-danger);
+  box-shadow: 4px 4px 10px var(--nm-shadow-dark),
+              -4px -4px 10px var(--nm-shadow-light);
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: filter 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+.nm-btn-danger:hover { filter: brightness(1.12); }
+.nm-btn-danger:active {
+  box-shadow: inset 2px 2px 6px rgba(0,0,0,0.3);
+  transform: scale(0.98);
+}
+.nm-btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Inputs ── */
+.nm-input {
+  background-color: var(--nm-bg);
+  box-shadow: inset 2px 2px 5px var(--nm-shadow-dark),
+              inset -2px -2px 5px var(--nm-shadow-light);
+  border: none;
+  border-radius: 12px;
+  color: var(--nm-text);
+  outline: none;
+  font-size: 0.875rem;
+}
+.nm-input:focus {
+  box-shadow: inset 3px 3px 7px var(--nm-shadow-dark),
+              inset -3px -3px 7px var(--nm-shadow-light),
+              0 0 0 2px var(--nm-accent);
+}
+.nm-input::placeholder { color: var(--nm-text-muted); }
+
+/* Select elements */
+.nm-input option {
+  background-color: var(--nm-bg);
+  color: var(--nm-text);
+}
+/* Explicit fallbacks for browsers that don't resolve vars in options */
+:root .nm-input option { background-color: #2c2c3f; color: #eaeaf4; }
+.light .nm-input option { background-color: #dde1e8; color: #2d3748; }
+
+/* ── Layout ── */
+.nm-sidebar {
+  background-color: var(--nm-bg);
+  box-shadow: 5px 0 18px var(--nm-shadow-dark);
+}
+.nm-navbar {
+  background-color: var(--nm-bg);
+  box-shadow: 0 5px 18px var(--nm-shadow-dark);
+}
+
+/* ── Text helpers ── */
+.nm-text          { color: var(--nm-text); }
+.nm-text-secondary{ color: var(--nm-text-secondary); }
+.nm-text-muted    { color: var(--nm-text-muted); }
+.nm-text-accent   { color: var(--nm-violet-text); }
+.nm-text-emerald  { color: var(--nm-emerald-text); }
+.nm-text-amber    { color: var(--nm-amber-text); }
+.nm-text-blue     { color: var(--nm-blue-text); }
+.nm-text-danger   { color: var(--nm-danger); }
+.nm-text-success  { color: var(--nm-success); }
+
+/* ── Accent backgrounds ── */
+.nm-bg-accent-soft  { background-color: var(--nm-accent-soft); }
+.nm-bg-emerald-soft { background-color: var(--nm-emerald-soft); }
+.nm-bg-amber-soft   { background-color: var(--nm-amber-soft); }
+.nm-bg-blue-soft    { background-color: var(--nm-blue-soft); }
+.nm-bg-danger-soft  { background-color: var(--nm-danger-soft); }
+.nm-bg-success-soft { background-color: var(--nm-success-soft); }
+
+/* ── Category pills ── */
+.nm-pill {
+  background-color: var(--nm-bg);
+  box-shadow: 3px 3px 7px var(--nm-shadow-dark),
+              -3px -3px 7px var(--nm-shadow-light);
+  border: none;
+  border-radius: 12px;
+  color: var(--nm-text-secondary);
+  cursor: pointer;
+  transition: box-shadow 0.2s, color 0.15s;
+}
+.nm-pill:hover { color: var(--nm-text); }
+.nm-pill-active {
+  background-color: var(--nm-accent);
+  color: white;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.25);
+}
+
+/* ── Tables ── */
+.nm-table-wrap {
+  background-color: var(--nm-bg);
+  box-shadow: 6px 6px 14px var(--nm-shadow-dark),
+              -6px -6px 14px var(--nm-shadow-light);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.nm-thead {
+  background-color: var(--nm-bg-alt);
+  color: var(--nm-text-muted);
+}
+.nm-tr {
+  background-color: var(--nm-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--nm-text) 8%, transparent);
+}
+.nm-tr:last-child { border-bottom: none; }
+.nm-tr:hover {
+  background-color: color-mix(in srgb, var(--nm-text) 4%, var(--nm-bg));
+}
+
+/* ── Icon button (small circular actions) ── */
+.nm-icon-btn {
+  background-color: var(--nm-bg);
+  box-shadow: 3px 3px 6px var(--nm-shadow-dark),
+              -3px -3px 6px var(--nm-shadow-light);
+  border-radius: 10px;
+  border: none;
+  color: var(--nm-text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.2s, color 0.15s;
+}
+.nm-icon-btn:hover {
+  color: var(--nm-text);
+  box-shadow: 4px 4px 9px var(--nm-shadow-dark),
+              -4px -4px 9px var(--nm-shadow-light);
+}
+.nm-icon-btn:active {
+  box-shadow: inset 2px 2px 4px var(--nm-shadow-dark),
+              inset -2px -2px 4px var(--nm-shadow-light);
+}
+
+/* ── Theme toggle ── */
+.nm-toggle {
+  background-color: var(--nm-bg);
+  box-shadow: 3px 3px 7px var(--nm-shadow-dark),
+              -3px -3px 7px var(--nm-shadow-light);
+  border-radius: 12px;
+  border: none;
+  color: var(--nm-amber-text);
+  cursor: pointer;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.15rem;
+  transition: box-shadow 0.2s;
+}
+.nm-toggle:active {
+  box-shadow: inset 2px 2px 5px var(--nm-shadow-dark),
+              inset -2px -2px 5px var(--nm-shadow-light);
+}
+
+/* ── Hero ── */
+.nm-hero {
+  background-color: var(--nm-bg);
+  box-shadow: 8px 8px 20px var(--nm-shadow-dark),
+              -8px -8px 20px var(--nm-shadow-light);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.nm-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--nm-accent-soft), transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Notifications ── */
+.nm-notify-success { background-color: var(--nm-success-soft); color: var(--nm-success); border-radius: 12px; }
+.nm-notify-error   { background-color: var(--nm-danger-soft);  color: var(--nm-danger);  border-radius: 12px; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--nm-bg); }
+::-webkit-scrollbar-thumb { background: var(--nm-shadow-dark); border-radius: 4px; }
+
+/* ── Misc ── */
+.nm-backdrop {
+  background: var(--nm-overlay);
+  backdrop-filter: blur(6px);
+}
+.nm-divider {
+  border-color: color-mix(in srgb, var(--nm-text) 10%, transparent);
+}
