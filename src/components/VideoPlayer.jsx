@@ -16,6 +16,18 @@ function VideoPlayer({ video, onClose }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  // Prevent the page behind the modal from scrolling while a video is open.
+  useEffect(() => {
+    if (!video) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [video]);
+
   if (!video) return null;
 
   const handleBookmark = async () => {
@@ -29,16 +41,17 @@ function VideoPlayer({ video, onClose }) {
 
   return (
     <div
-      className="nm-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="nm-backdrop fixed inset-0 z-50 overflow-y-auto overscroll-contain"
       onClick={onClose}
     >
-      <div
-        className="nm-raised-lg w-full max-w-4xl overflow-hidden rounded-2xl"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="flex min-h-full items-start justify-center p-3 sm:items-center sm:p-4">
+        <div
+          className="nm-raised-lg max-h-[calc(100dvh_-_1.5rem)] w-full max-w-4xl overflow-y-auto rounded-2xl"
+          onClick={(event) => event.stopPropagation()}
+        >
         {/* Header */}
-        <div className="nm-divider flex items-center justify-between border-b p-4">
-          <div className="flex items-center gap-2 overflow-hidden mr-4">
+        <div className="nm-divider flex items-center justify-between gap-3 border-b p-4">
+          <div className="flex min-w-0 items-center gap-2 overflow-hidden">
             <span className="nm-bg-accent-soft nm-text-accent shrink-0 rounded-lg px-2.5 py-1 text-xs font-semibold">
               {video.categoryName || "Tutorial"}
             </span>
@@ -75,12 +88,12 @@ function VideoPlayer({ video, onClose }) {
         </div>
 
         {/* Video */}
-        <div className="aspect-video bg-black">
+        <div className="relative aspect-video w-full overflow-hidden bg-black">
           {embedUrl ? (
             <iframe
               src={embedUrl}
               title={video.title}
-              className="h-full w-full"
+              className="absolute inset-0 h-full w-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
@@ -89,7 +102,7 @@ function VideoPlayer({ video, onClose }) {
               key={video.videoUrl}
               src={video.videoUrl}
               title={video.title}
-              className="h-full w-full"
+              className="absolute inset-0 h-full w-full object-contain"
               controls
               autoPlay
               playsInline
@@ -98,7 +111,7 @@ function VideoPlayer({ video, onClose }) {
               Your browser does not support the video tag.
             </video>
           ) : (
-            <div className="nm-text-secondary flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+            <div className="nm-text-secondary absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
               <i className="bi bi-exclamation-circle text-3xl" />
               <p>This video source is not supported or the link is invalid.</p>
             </div>
@@ -106,10 +119,11 @@ function VideoPlayer({ video, onClose }) {
         </div>
 
         {/* Description */}
-        <div className="p-5">
+        <div className="p-4 sm:p-5">
           <p className="nm-text-secondary text-sm leading-7">
             {video.description}
           </p>
+        </div>
         </div>
       </div>
     </div>
