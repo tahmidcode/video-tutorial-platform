@@ -17,11 +17,20 @@ app.use(express.json());
 app.get("/", (req, res) => {
     res.json({ message: "Video Tutorial API is running" });
 });
-app.use(cors({
-  origin: [
+const allowedOrigins = (
+  process.env.CORS_ORIGINS ||
+  [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
-  ],
+    "https://video-tutorial-platform-pkiv.netlify.app",
+  ].join(",")
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(cors({
+  origin: allowedOrigins,
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
 }));

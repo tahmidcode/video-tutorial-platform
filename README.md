@@ -144,6 +144,7 @@ Open `http://localhost:5173/admin` and use the `ADMIN_EMAIL` / `ADMIN_PASSWORD` 
 | `ADMIN_EMAIL` | Default administrator email | `admin@example.com` |
 | `ADMIN_PASSWORD` | Default administrator password | strong password |
 | `VITE_API_URL` | API base URL used by the frontend | `http://localhost:4000/api` |
+| `CORS_ORIGINS` | Comma-separated frontend origins allowed to call the API | `http://localhost:5173,https://your-site.netlify.app` |
 | `EMAIL_HOST` | SMTP host | `smtp.gmail.com` |
 | `EMAIL_PORT` | SMTP port | `587` |
 | `EMAIL_USER` | SMTP username | `you@gmail.com` |
@@ -269,6 +270,43 @@ Uploaded files are stored in `server/uploads` and served from `/uploads`. The fo
 > For production deployments with ephemeral filesystems, use external object storage (for example S3, Cloudflare R2, or Cloudinary) and store the resulting URL in the video record.
 
 ---
+
+## Deployment
+
+The frontend and backend are deployed separately.
+
+### Frontend (Netlify)
+
+The frontend is configured for Netlify in `netlify.toml`:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- SPA fallback: all routes are rewritten to `index.html`, so direct visits to `/library`, `/admin`, and `/saved` work correctly.
+
+Set this environment variable in **Netlify → Site configuration → Environment variables**, then trigger a new deploy:
+
+```text
+VITE_API_URL=https://your-deployed-backend.example.com/api
+```
+
+> `VITE_API_URL` is read at build time. Changing it requires a fresh Netlify build.
+
+### Backend
+
+Deploy the Express API to a Node-compatible host such as Render, Railway, or Fly.io, and use a hosted MongoDB database such as MongoDB Atlas. Configure these environment variables on the backend host:
+
+```text
+MONGODB_URI=...
+DB_NAME=video-tutorial-platform
+JWT_SECRET=...
+ADMIN_EMAIL=...
+ADMIN_PASSWORD=...
+CORS_ORIGINS=https://video-tutorial-platform-pkiv.netlify.app
+```
+
+`PORT` is usually provided automatically by the hosting platform.
+
+> Uploaded videos are written to `server/uploads`. Many hosting platforms use an ephemeral filesystem, so use a persistent disk or external object storage for production uploads.
 
 ## Security Notes
 
