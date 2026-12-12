@@ -1,7 +1,9 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:4000/api",
+  // Same-origin "/api" works on Vercel, where the frontend and backend are
+  // served from one domain. Locally, Vite proxies "/api" to the Express server.
+  baseURL: import.meta.env.VITE_API_URL || "/api",
   headers: {
     "Content-Type": "application/json",
   },

@@ -10,7 +10,7 @@
     "seed": "node server/seed.js",
     "build": "vite build",
     "preview": "vite preview",
-    "start": "node server.js"
+    "start": "node server/server.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

@@ -36,6 +36,32 @@ app.use(cors({
   allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
+// On Vercel this file is deployed as a single serverless function, so the
+// database connection is established lazily on the first request rather than
+// at module load time.
+let readyPromise = null;
+function ensureReady() {
+  if (!readyPromise) {
+    readyPromise = (async () => {
+      await connectDB();
+      await seedAdmin();
+    })().catch((error) => {
+      readyPromise = null;
+      throw error;
+    });
+  }
+  return readyPromise;
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await ensureReady();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Uploaded video files (served statically)
 app.use(
   "/uploads",
@@ -53,17 +79,20 @@ app.use("/api/user", userRoutes);
 app.use("/api/upload", uploadRoutes);
 
 const PORT = process.env.PORT || 4000;
-async function startServer () {
-    try {
-        await connectDB();
-        await seedAdmin();
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
+
+// Locally the app listens on a port. On Vercel the exported app is wrapped in
+// a serverless function, so `app.listen()` must not run there.
+if (!process.env.VERCEL) {
+    ensureReady()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Server running at http://localhost:${PORT}`);
+            });
+        })
+        .catch((error) => {
+            console.error("Server startup failed:", error.message);
+            process.exit(1);
         });
-    } catch (error) {
-        console.error("Server startup failed:", error.message);
-        process.exit(1);
-    }
 }
 
-startServer();
+module.exports = app;

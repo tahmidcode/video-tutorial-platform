@@ -271,42 +271,61 @@ Uploaded files are stored in `server/uploads` and served from `/uploads`. The fo
 
 ---
 
-## Deployment
+## Deployment (Vercel)
 
-The frontend and backend are deployed separately.
+The frontend and backend deploy together as **one Vercel project with two services**, configured in `vercel.json`:
 
-### Frontend
+| Service | Root | Framework | Public route |
+| --- | --- | --- | --- |
+| `frontend` | `.` | Vite | every path except `/api/*` |
+| `backend` | `server/` | Express | `/api/*` |
 
-The frontend is a static Vite build that can be hosted on any static host:
+Vercel builds each service separately and serves both from one domain, so the frontend can call the API at the relative path `/api` with no CORS setup. `server/server.js` exports the Express app and connects to MongoDB lazily on the first request.
 
-- Build command: `npm run build`
-- Publish directory: `dist`
-- SPA fallback: configure your host to rewrite all routes to `index.html`, so direct visits to `/library`, `/admin`, and `/saved` work correctly.
+### Deploy steps
 
-Set this environment variable in your host's build settings, then trigger a new deploy:
+1. Import the repository at [vercel.com/new](https://vercel.com/new), or link it with the CLI:
 
-```text
-VITE_API_URL=https://your-deployed-backend.example.com/api
+   ```bash
+   npm i -g vercel
+   vercel link
+   vercel deploy --prod
+   ```
+
+2. In **Project → Settings → Environment Variables**, add the backend variables (they are shared by both services):
+
+   ```text
+   MONGODB_URI=...
+   DB_NAME=video-tutorial-platform
+   JWT_SECRET=...
+   ADMIN_EMAIL=...
+   ADMIN_PASSWORD=...
+   EMAIL_HOST=...
+   EMAIL_PORT=...
+   EMAIL_USER=...
+   EMAIL_PASS=...
+   EMAIL_FROM=...
+   ```
+
+   You do **not** need to set `VITE_API_URL`: the frontend falls back to the same-origin `/api`, which is where the `backend` service is routed. Never point it at `localhost` in production. Optionally set `VITE_API_URL=/api` explicitly.
+
+3. Redeploy after changing environment variables (`VITE_*` values are read at build time).
+
+### Local development
+
+```bash
+npm run dev      # Vite on :5173, proxies /api to :4000
+npm run server   # Express on :4000
 ```
 
-> `VITE_API_URL` is read at build time. Changing it requires a fresh build.
+Or run both services exactly as Vercel does with `vercel dev`.
 
-### Backend
+### Vercel limitations
 
-Deploy the Express API to a Node-compatible host such as Render, Railway, or Fly.io, and use a hosted MongoDB database such as MongoDB Atlas. Configure these environment variables on the backend host:
+- **File uploads are disabled on Vercel.** Serverless functions cap request bodies at 4.5 MB and have a read-only filesystem, so `POST /api/upload/video` returns `501`. Use a direct video URL or external object storage (Vercel Blob, S3, Cloudflare R2, Cloudinary) instead.
+- `express.static()` is ignored on Vercel, so files previously written to `server/uploads` are not served. Existing upload records pointing at `/uploads/...` will not resolve after migrating.
+- Each service runs as a Vercel Function on Fluid compute. Set a MongoDB Atlas connection string and make sure your Atlas IP access list allows Vercel (or use `0.0.0.0/0`).
 
-```text
-MONGODB_URI=...
-DB_NAME=video-tutorial-platform
-JWT_SECRET=...
-ADMIN_EMAIL=...
-ADMIN_PASSWORD=...
-CORS_ORIGINS=https://your-frontend.example.com
-```
-
-`PORT` is usually provided automatically by the hosting platform.
-
-> Uploaded videos are written to `server/uploads`. Many hosting platforms use an ephemeral filesystem, so use a persistent disk or external object storage for production uploads.
 
 ## Security Notes
 

@@ -6,8 +6,14 @@ const verifyAdmin = require("../middleware/auth");
 
 const router = express.Router();
 
+const isVercel = Boolean(process.env.VERCEL);
+
 const uploadDir = path.join(__dirname, "..", "uploads");
-fs.mkdirSync(uploadDir, { recursive: true });
+// Vercel functions have a read-only filesystem, so only create the upload
+// directory when running on a writable host (local development or a VM).
+if (!isVercel) {
+  fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 const ALLOWED_EXTENSIONS = new Set([
   ".mp4",
@@ -56,6 +62,13 @@ const upload = multer({
 
 // Upload a video file (admin only)
 router.post("/video", verifyAdmin, (req, res) => {
+  if (isVercel) {
+    return res.status(501).json({
+      message:
+        "File uploads are not supported on Vercel because its filesystem is read-only and request bodies are capped at 4.5 MB. Use a direct video URL or external object storage (for example Vercel Blob, S3, or Cloudinary).",
+    });
+  }
+
   upload.single("video")(req, res, (error) => {
     if (error) {
       return res.status(400).json({ message: error.message });
