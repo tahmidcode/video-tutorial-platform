@@ -144,7 +144,7 @@ Open `http://localhost:5173/admin` and use the `ADMIN_EMAIL` / `ADMIN_PASSWORD` 
 | `ADMIN_EMAIL` | Default administrator email | `admin@example.com` |
 | `ADMIN_PASSWORD` | Default administrator password | strong password |
 | `VITE_API_URL` | API base URL used by the frontend | `http://localhost:4000/api` |
-| `CORS_ORIGINS` | Comma-separated frontend origins allowed to call the API | `http://localhost:5173,https://your-site.netlify.app` |
+| `CORS_ORIGINS` | Comma-separated frontend origins allowed to call the API | `http://localhost:5173,https://your-frontend.example.com` |
 | `EMAIL_HOST` | SMTP host | `smtp.gmail.com` |
 | `EMAIL_PORT` | SMTP port | `587` |
 | `EMAIL_USER` | SMTP username | `you@gmail.com` |
@@ -275,21 +275,21 @@ Uploaded files are stored in `server/uploads` and served from `/uploads`. The fo
 
 The frontend and backend are deployed separately.
 
-### Frontend (Netlify)
+### Frontend
 
-The frontend is configured for Netlify in `netlify.toml`:
+The frontend is a static Vite build that can be hosted on any static host:
 
 - Build command: `npm run build`
 - Publish directory: `dist`
-- SPA fallback: all routes are rewritten to `index.html`, so direct visits to `/library`, `/admin`, and `/saved` work correctly.
+- SPA fallback: configure your host to rewrite all routes to `index.html`, so direct visits to `/library`, `/admin`, and `/saved` work correctly.
 
-Set this environment variable in **Netlify → Site configuration → Environment variables**, then trigger a new deploy:
+Set this environment variable in your host's build settings, then trigger a new deploy:
 
 ```text
 VITE_API_URL=https://your-deployed-backend.example.com/api
 ```
 
-> `VITE_API_URL` is read at build time. Changing it requires a fresh Netlify build.
+> `VITE_API_URL` is read at build time. Changing it requires a fresh build.
 
 ### Backend
 
@@ -301,7 +301,7 @@ DB_NAME=video-tutorial-platform
 JWT_SECRET=...
 ADMIN_EMAIL=...
 ADMIN_PASSWORD=...
-CORS_ORIGINS=https://video-tutorial-platform-pkiv.netlify.app
+CORS_ORIGINS=https://your-frontend.example.com
 ```
 
 `PORT` is usually provided automatically by the hosting platform.
