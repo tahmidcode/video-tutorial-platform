@@ -20,7 +20,7 @@ const SOURCE_OPTIONS = [
     id: "url",
     label: "Direct Link",
     icon: "bi-link-45deg",
-    color: "#6366f1",
+    color: "#b4532a",
     placeholder: "https://example.com/video.mp4",
   },
   {

@@ -14,16 +14,16 @@
   --nm-text:          #eaeaf4;
   --nm-text-secondary:#9898b4;
   --nm-text-muted:    #6a6a84;
-  --nm-accent:        #7c3aed;
-  --nm-accent-hover:  #6d28d9;
-  --nm-accent-soft:   rgba(124, 58, 237, 0.15);
-  --nm-violet-text:   #a78bfa;
+  --nm-accent:        #b4532a;
+  --nm-accent-hover:  #9c4522;
+  --nm-accent-soft:   rgba(180, 83, 42, 0.16);
+  --nm-violet-text:   #dd9b74;
   --nm-emerald-text:  #34d399;
   --nm-emerald-soft:  rgba(52, 211, 153, 0.12);
   --nm-amber-text:    #fbbf24;
   --nm-amber-soft:    rgba(251, 191, 36, 0.12);
-  --nm-blue-text:     #60a5fa;
-  --nm-blue-soft:     rgba(96, 165, 250, 0.12);
+  --nm-blue-text:     #a9b88b;
+  --nm-blue-soft:     rgba(169, 184, 139, 0.14);
   --nm-danger:        #f87171;
   --nm-danger-soft:   rgba(248, 113, 113, 0.12);
   --nm-success:       #4ade80;
@@ -40,16 +40,16 @@
   --nm-text:          #2d3748;
   --nm-text-secondary:#4a5568;
   --nm-text-muted:    #8898aa;
-  --nm-accent:        #7c3aed;
-  --nm-accent-hover:  #6d28d9;
-  --nm-accent-soft:   rgba(124, 58, 237, 0.10);
-  --nm-violet-text:   #7c3aed;
+  --nm-accent:        #a8491f;
+  --nm-accent-hover:  #913d19;
+  --nm-accent-soft:   rgba(168, 73, 31, 0.10);
+  --nm-violet-text:   #9a421c;
   --nm-emerald-text:  #059669;
   --nm-emerald-soft:  rgba(5, 150, 105, 0.10);
   --nm-amber-text:    #d97706;
   --nm-amber-soft:    rgba(217, 119, 6, 0.10);
-  --nm-blue-text:     #2563eb;
-  --nm-blue-soft:     rgba(37, 99, 235, 0.10);
+  --nm-blue-text:     #5f7136;
+  --nm-blue-soft:     rgba(95, 113, 54, 0.11);
   --nm-danger:        #dc2626;
   --nm-danger-soft:   rgba(220, 38, 38, 0.10);
   --nm-success:       #16a34a;
@@ -220,6 +220,10 @@ html.theme-switching *::after {
 .nm-bg-blue-soft    { background-color: var(--nm-blue-soft); }
 .nm-bg-danger-soft  { background-color: var(--nm-danger-soft); }
 .nm-bg-success-soft { background-color: var(--nm-success-soft); }
+
+.nm-checkbox {
+  accent-color: var(--nm-accent);
+}
 
 /* ── Category pills ── */
 .nm-pill {

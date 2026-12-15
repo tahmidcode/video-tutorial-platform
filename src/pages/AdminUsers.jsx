@@ -395,7 +395,7 @@ function EditAccessModal({ user, categories, onClose, onSaved, onError }) {
               type="checkbox"
               checked={accessAll}
               onChange={(event) => setAccessAll(event.target.checked)}
-              className="h-5 w-5 shrink-0 accent-violet-500"
+              className="h-5 w-5 shrink-0 nm-checkbox"
             />
           </label>
 
@@ -449,7 +449,7 @@ function EditAccessModal({ user, categories, onClose, onSaved, onError }) {
                         type="checkbox"
                         checked={checked}
                         onChange={() => toggleCourse(id)}
-                        className="h-4 w-4 shrink-0 accent-violet-500"
+                        className="h-4 w-4 shrink-0 nm-checkbox"
                       />
                       <span className="truncate">{category.name}</span>
                     </label>

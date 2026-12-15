@@ -756,7 +756,7 @@ function EditModal({
               name="isFeatured"
               checked={form.isFeatured}
               onChange={handleChange}
-              className="h-4 w-4 accent-violet-500"
+              className="h-4 w-4 nm-checkbox"
             />
             <span className="nm-text-secondary text-sm">Mark as Featured</span>
           </label>
