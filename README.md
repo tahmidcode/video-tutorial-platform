@@ -143,7 +143,7 @@ Open `http://localhost:5173/admin` and use the `ADMIN_EMAIL` / `ADMIN_PASSWORD` 
 | `JWT_SECRET` | Secret used to sign JWT tokens | long random string |
 | `ADMIN_EMAIL` | Default administrator email | `admin@example.com` |
 | `ADMIN_PASSWORD` | Default administrator password | strong password |
-| `VITE_API_URL` | API base URL used by the frontend | `http://localhost:4000/api` |
+| `VITE_API_URL` | API base URL used by the frontend (use `/api`) | `/api` |
 | `CORS_ORIGINS` | Comma-separated frontend origins allowed to call the API | `http://localhost:5173,https://your-frontend.example.com` |
 | `EMAIL_HOST` | SMTP host | `smtp.gmail.com` |
 | `EMAIL_PORT` | SMTP port | `587` |

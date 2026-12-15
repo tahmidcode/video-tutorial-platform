@@ -19,21 +19,49 @@ app.use(express.json());
 app.get("/", (req, res) => {
     res.json({ message: "Video Tutorial API is running" });
 });
-const allowedOrigins = (
-  process.env.CORS_ORIGINS ||
-  [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-  ].join(",")
-)
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const vercelOrigins = [
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+]
+  .filter(Boolean)
+  .map((host) => (host.startsWith("http") ? host : `https://${host}`));
+
+const allowedOrigins = [
+  ...(
+    process.env.CORS_ORIGINS ||
+    [
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "https://video-tutorial-platform-tau.vercel.app",
+    ].join(",")
+  )
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+  ...vercelOrigins,
+];
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true; // same-origin / curl / server-to-server
+  if (allowedOrigins.includes(origin)) return true;
+  // Allow Vercel production, preview and branch deployment URLs.
+  try {
+    const { protocol, hostname } = new URL(origin);
+    if (protocol === "https:" && hostname.endsWith(".vercel.app")) return true;
+  } catch {
+    return false;
+  }
+  return false;
+}
 
 app.use(cors({
-  origin: allowedOrigins,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  origin(origin, callback) {
+    callback(null, isAllowedOrigin(origin));
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: false,
 }));
 
 // On Vercel this file is deployed as a single serverless function, so the
