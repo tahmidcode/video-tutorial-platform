@@ -100,11 +100,16 @@ app.use(
   })
 );
 
-app.use("/api/auth", authRoutes);
-app.use("/api/videos", videoRoutes);
-app.use("/api/categories", categoryRoutes);
-app.use("/api/user", userRoutes);
-app.use("/api/upload", uploadRoutes);
+// Locally the routes live under "/api". On Vercel the "/api/(.*)" service
+// rewrite forwards requests to the backend with the "/api" prefix stripped,
+// so mount the routers at the root as well.
+for (const prefix of ["/api", ""]) {
+  app.use(`${prefix}/auth`, authRoutes);
+  app.use(`${prefix}/videos`, videoRoutes);
+  app.use(`${prefix}/categories`, categoryRoutes);
+  app.use(`${prefix}/user`, userRoutes);
+  app.use(`${prefix}/upload`, uploadRoutes);
+}
 
 const PORT = process.env.PORT || 4000;
 
