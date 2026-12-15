@@ -24,6 +24,8 @@ api.interceptors.request.use((config) => {
 });
 
 // ── Videos & Categories ──
+export const getPublicStats = () => api.get("/videos/stats");
+
 export const getVideos = () => api.get("/videos");
 
 export const getVideo = (id) => api.get(`/videos/${id}`);

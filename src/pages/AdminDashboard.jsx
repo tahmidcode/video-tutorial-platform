@@ -5,11 +5,17 @@ import { getVideoStats } from "../services/api";
 function AdminDashboard() {
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     getVideoStats()
       .then((r) => setStats(r.data))
-      .catch(() => {});
+      .catch((err) => {
+        setError(
+          err.response?.data?.message ||
+            "Could not load statistics. Please sign in again."
+        );
+      });
   }, []);
 
   const handleLogout = () => {
@@ -37,6 +43,15 @@ function AdminDashboard() {
       </div>
 
       {/* ── Live Stats ── */}
+      {error && (
+        <p className="nm-notify-error mb-6 rounded-xl p-3 text-sm">
+          <i className="bi bi-exclamation-circle mr-2" />
+          {error}
+        </p>
+      )}
+      {!stats && !error && (
+        <p className="nm-text-muted mb-6 text-sm">Loading statistics...</p>
+      )}
       {stats && (
         <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[

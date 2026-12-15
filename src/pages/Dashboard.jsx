@@ -1,24 +1,26 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PerspectiveTunnelHero from "../components/ui/perspective-tunnel-hero";
+import { getPublicStats } from "../services/api";
 
-const stats = [
+const statCards = [
   {
+    key: "totalVideos",
     title: "Total Tutorials",
-    value: "—",
     icon: "bi-play-btn-fill",
     colorClass: "nm-text-accent",
     bgClass: "nm-bg-accent-soft",
   },
   {
+    key: "totalCategories",
     title: "Categories",
-    value: "—",
     icon: "bi-grid-fill",
     colorClass: "nm-text-blue",
     bgClass: "nm-bg-blue-soft",
   },
   {
+    key: "totalViews",
     title: "Total Views",
-    value: "—",
     icon: "bi-eye-fill",
     colorClass: "nm-text-emerald",
     bgClass: "nm-bg-emerald-soft",
@@ -26,6 +28,15 @@ const stats = [
 ];
 
 function Dashboard() {
+  const [stats, setStats] = useState(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    getPublicStats()
+      .then((res) => setStats(res.data))
+      .catch(() => setError("Could not load live statistics."));
+  }, []);
+
   return (
     <div className="space-y-8 p-6">
       {/* Hero: scoped to the dashboard; inherits the existing theme. */}
@@ -40,8 +51,15 @@ function Dashboard() {
           </p>
         </div>
 
+        {error && (
+          <p className="nm-notify-error mb-4 rounded-xl p-3 text-sm">
+            <i className="bi bi-exclamation-circle mr-2" />
+            {error}
+          </p>
+        )}
+
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {stats.map((stat) => (
+          {statCards.map((stat) => (
             <div key={stat.title} className="nm-raised rounded-2xl p-5">
               <div className="flex items-center justify-between">
                 <p className="nm-text-secondary text-sm">{stat.title}</p>
@@ -51,9 +69,11 @@ function Dashboard() {
                   <i className={`${stat.icon} text-lg`} />
                 </div>
               </div>
-              <h3 className="nm-text mt-5 text-3xl font-bold">{stat.value}</h3>
+              <h3 className="nm-text mt-5 text-3xl font-bold">
+                {stats ? stats[stat.key] ?? 0 : "—"}
+              </h3>
               <p className="nm-text-muted mt-2 text-xs">
-                Connect your database to display live statistics
+                {stats ? "Live from the database" : "Loading live statistics..."}
               </p>
             </div>
           ))}

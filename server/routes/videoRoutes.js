@@ -116,6 +116,43 @@ router.get("/admin/stats", verifyAdmin, async (req, res) => {
     }
 });
 
+// Public overview statistics (visible tutorials, categories and total views)
+router.get("/stats", optionalAuth, async (req, res) => {
+    try {
+        const db = getDB();
+        const access = await getUserAccess(db, req.user);
+        const filter = buildVideoVisibilityFilter(access);
+
+        const [videoStats, totalCategories] = await Promise.all([
+            db
+                .collection("videos")
+                .aggregate([
+                    { $match: filter },
+                    {
+                        $group: {
+                            _id: null,
+                            totalVideos: { $sum: 1 },
+                            totalViews: { $sum: { $ifNull: ["$views", 0] } },
+                        },
+                    },
+                ])
+                .toArray(),
+            db.collection("categories").countDocuments(),
+        ]);
+
+        const overview = videoStats[0] || { totalVideos: 0, totalViews: 0 };
+
+        res.json({
+            totalVideos: overview.totalVideos,
+            totalCategories,
+            totalViews: overview.totalViews,
+        });
+    } catch (error) {
+        console.error("Public stats error:", error);
+        res.status(500).json({ message: "Could not fetch statistics" });
+    }
+});
+
 // Get single video by ID
 router.get("/:id", optionalAuth, async (req, res) => {
     try {
