@@ -43,7 +43,7 @@ function createTransporter() {
 /**
  * Generates a modern, responsive HTML email template customized for the user.
  */
-function generateWelcomeEmailHtml({ name, email, clientUrl }) {
+function generateWelcomeEmailHtml({ name, email, clientUrl, brandName = "VidLearn" }) {
   const exploreUrl = clientUrl ? `${clientUrl}/library` : "http://localhost:5173/library";
 
   return `
@@ -52,7 +52,7 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to VidLearn</title>
+  <title>Welcome to ${brandName}</title>
   <style>
     body {
       margin: 0;
@@ -77,7 +77,7 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
       border: 1px solid rgba(255,255,255,0.08);
     }
     .header {
-      background: linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%);
+      background: linear-gradient(135deg, #b4532a 0%, #6d2f17 100%);
       padding: 40px 30px;
       text-align: center;
     }
@@ -145,24 +145,24 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
     }
     .cta-btn {
       display: inline-block;
-      background: #7c3aed;
+      background: #b4532a;
       color: #ffffff !important;
       font-weight: 700;
       font-size: 15px;
       padding: 14px 34px;
       text-decoration: none;
       border-radius: 12px;
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
+      box-shadow: 0 6px 16px rgba(180, 83, 42, 0.35);
       transition: background-color 0.2s ease;
     }
     .account-info {
       margin-top: 24px;
       padding: 16px;
-      background-color: rgba(124, 58, 237, 0.08);
-      border-left: 4px solid #7c3aed;
+      background-color: rgba(180, 83, 42, 0.08);
+      border-left: 4px solid #b4532a;
       border-radius: 6px;
       font-size: 13px;
-      color: #c4b5fd;
+      color: #dd9b74;
     }
     .footer {
       background-color: #1e1e2d;
@@ -173,7 +173,7 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
       border-top: 1px solid rgba(255,255,255,0.05);
     }
     .footer a {
-      color: #a78bfa;
+      color: #dd9b74;
       text-decoration: none;
     }
   </style>
@@ -183,7 +183,7 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
     <div class="container">
       <!-- Header -->
       <div class="header">
-        <h1>Vid<span style="color: #c4b5fd;">Learn</span></h1>
+        <h1>${brandName}</h1>
         <p>Interactive Video Tutorial Platform</p>
       </div>
 
@@ -191,7 +191,7 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
       <div class="content">
         <div class="greeting">Hello, ${name}! 👋</div>
         <div class="text">
-          Welcome to <strong>VidLearn</strong>! Your account has been successfully created. We are excited to support your learning journey across programming, design, modern technology, and beyond.
+          Welcome to <strong>${brandName}</strong>! Your account has been successfully created. We are excited to support your learning journey across programming, design, modern technology, and beyond.
         </div>
 
         <!-- Features list -->
@@ -233,8 +233,8 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
 
       <!-- Footer -->
       <div class="footer">
-        &copy; ${new Date().getFullYear()} VidLearn Platform. All rights reserved.<br>
-        You received this email because you registered on VidLearn.<br>
+        &copy; ${new Date().getFullYear()} ${brandName} Platform. All rights reserved.<br>
+        You received this email because you registered on ${brandName}.<br>
         Need help? Reply directly to this email or reach out to our team.
       </div>
     </div>
@@ -253,16 +253,30 @@ function generateWelcomeEmailHtml({ name, email, clientUrl }) {
  * @param {string} [options.clientUrl] - Base URL of client application
  * @returns {Promise<{success: boolean, message: string, preview?: boolean}>}
  */
-async function sendWelcomeEmail({ name, email, clientUrl }) {
+async function sendWelcomeEmail({
+  name,
+  email,
+  clientUrl,
+  brandName = "VidLearn",
+}) {
   try {
     const transporter = createTransporter();
-    const htmlContent = generateWelcomeEmailHtml({ name, email, clientUrl });
-    const fromAddress = process.env.EMAIL_FROM || (process.env.EMAIL_USER ? `"VidLearn" <${process.env.EMAIL_USER}>` : '"VidLearn" <welcome@vidlearn.com>');
-    const subject = `Welcome to VidLearn, ${name}! 🚀 Your Learning Journey Begins`;
+    const htmlContent = generateWelcomeEmailHtml({
+      name,
+      email,
+      clientUrl,
+      brandName,
+    });
+    const fromAddress =
+      process.env.EMAIL_FROM ||
+      (process.env.EMAIL_USER
+        ? `"${brandName}" <${process.env.EMAIL_USER}>`
+        : `"${brandName}" <welcome@example.com>`);
+    const subject = `Welcome to ${brandName}, ${name}! 🚀 Your Learning Journey Begins`;
 
     if (!transporter) {
       console.log("--------------------------------------------------------------------------------");
-      console.log("📨 [VidLearn Email Service - Simulation Mode]");
+      console.log(`📨 [${brandName} Email Service - Simulation Mode]`);
       console.log(`   To: "${name}" <${email}>`);
       console.log(`   From: ${fromAddress}`);
       console.log(`   Subject: ${subject}`);
@@ -283,10 +297,10 @@ async function sendWelcomeEmail({ name, email, clientUrl }) {
       to: email,
       subject,
       html: htmlContent,
-      text: `Hello ${name}!\n\nWelcome to VidLearn! Your account (${email}) has been successfully created.\n\nExplore our tutorial library at: ${clientUrl || "http://localhost:5173"}/library\n\nHappy Learning,\nThe VidLearn Team`,
+      text: `Hello ${name}!\n\nWelcome to ${brandName}! Your account (${email}) has been successfully created.\n\nExplore our tutorial library at: ${clientUrl || "http://localhost:5173"}/library\n\nHappy Learning,\nThe ${brandName} Team`,
     });
 
-    console.log(`✅ [VidLearn Email Service] Welcome email delivered to ${email} (Message ID: ${info.messageId})`);
+    console.log(`✅ [${brandName} Email Service] Welcome email delivered to ${email} (Message ID: ${info.messageId})`);
 
     return {
       success: true,
@@ -294,7 +308,7 @@ async function sendWelcomeEmail({ name, email, clientUrl }) {
       message: "Customized welcome email sent successfully.",
     };
   } catch (error) {
-    console.error(`⚠️ [VidLearn Email Service] Failed to send welcome email to ${email}:`, error.message);
+    console.error(`⚠️ [${brandName} Email Service] Failed to send welcome email to ${email}:`, error.message);
 
     // Provide friendly diagnosis for common Gmail authentication error
     if (error.code === "EAUTH" || (error.message && error.message.includes("535"))) {
@@ -304,7 +318,7 @@ async function sendWelcomeEmail({ name, email, clientUrl }) {
       console.error("   To fix this in 1 minute:");
       console.error("   1. Open: https://myaccount.google.com/apppasswords");
       console.error("      (Make sure 2-Step Verification is enabled in Security tab first)");
-      console.error("   2. Generate an App Password for 'VidLearn'");
+      console.error(`   2. Generate an App Password for '${brandName}'`);
       console.error("   3. Paste the 16-character code into EMAIL_PASS in your .env file:");
       console.error("      EMAIL_PASS=xxxx xxxx xxxx xxxx");
       console.error("--------------------------------------------------------------------------------");

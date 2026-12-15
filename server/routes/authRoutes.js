@@ -5,8 +5,38 @@ const { ObjectId } = require("mongodb");
 const { getDB } = require("../config/db");
 const { verifyAuth } = require("../middleware/auth");
 const { sendWelcomeEmail } = require("../services/emailService");
+const { getBranding } = require("./settingsRoutes");
 
 const router = express.Router();
+
+function isValidAvatar(value) {
+  if (value === "" || value == null) return true;
+  if (typeof value !== "string" || value.length > 2_000_000) return false;
+  return /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(value);
+}
+
+function formatUser(user) {
+  return {
+    id: user._id.toString(),
+    name: user.name,
+    email: user.email,
+    role: user.role || "user",
+    avatar: user.avatar || "",
+    savedVideos: (user.savedVideos || []).map(String),
+    courses: (user.courses || []).map(String),
+    accessAll: !!user.accessAll,
+  };
+}
+
+function formatAdmin(admin) {
+  return {
+    id: admin._id.toString(),
+    name: admin.name || "Administrator",
+    email: admin.email,
+    role: "admin",
+    avatar: admin.avatar || "",
+  };
+}
 
 /**
  * Ensures a default admin account exists in the database
@@ -86,6 +116,7 @@ router.post("/register", async (req, res) => {
       email: cleanEmail,
       password: hashedPassword,
       role: "user",
+      avatar: "",
       savedVideos: [],
       courses: [],
       accessAll: false,
@@ -109,22 +140,27 @@ router.post("/register", async (req, res) => {
 
     // Send customized welcome email asynchronously in the background
     const clientUrl = req.headers.origin || "http://localhost:5173";
+    const branding = await getBranding(db).catch(() => null);
+    const brandName = branding?.appName || "VidLearn";
+
     sendWelcomeEmail({
       name: trimmedName,
       email: cleanEmail,
       clientUrl,
+      brandName,
     }).catch((err) => {
       console.error("Background welcome email error:", err.message);
     });
 
     res.status(201).json({
-      message: "Registration successful! Welcome to VidLearn.",
+      message: `Registration successful! Welcome to ${brandName}.`,
       token,
       user: {
         id: userId,
         name: trimmedName,
         email: cleanEmail,
         role: "user",
+        avatar: "",
         savedVideos: [],
         courses: [],
         accessAll: false,
@@ -178,15 +214,7 @@ router.post("/login", async (req, res) => {
       return res.json({
         message: "Login Successful",
         token,
-        user: {
-          id: user._id.toString(),
-          name: user.name,
-          email: user.email,
-          role: "user",
-          savedVideos: user.savedVideos || [],
-          courses: (user.courses || []).map(String),
-          accessAll: !!user.accessAll,
-        },
+        user: formatUser(user),
       });
     }
 
@@ -203,7 +231,7 @@ router.post("/login", async (req, res) => {
         {
           id: admin._id.toString(),
           email: admin.email,
-          name: "Admin",
+          name: admin.name || "Administrator",
           role: admin.role,
         },
         process.env.JWT_SECRET,
@@ -217,12 +245,7 @@ router.post("/login", async (req, res) => {
           email: admin.email,
           role: admin.role,
         },
-        user: {
-          id: admin._id.toString(),
-          name: "Administrator",
-          email: admin.email,
-          role: "admin",
-        },
+        user: formatAdmin(admin),
       });
     }
 
@@ -243,14 +266,16 @@ router.get("/me", verifyAuth, async (req, res) => {
     const db = getDB();
 
     if (req.user.role === "admin") {
-      return res.json({
-        user: {
-          id: req.user.id,
-          name: "Administrator",
-          email: req.user.email,
-          role: "admin",
-        },
-      });
+      const admin = await db.collection("admins").findOne(
+        { _id: new ObjectId(req.user.id) },
+        { projection: { password: 0 } }
+      );
+
+      if (!admin) {
+        return res.status(404).json({ message: "Admin account not found." });
+      }
+
+      return res.json({ user: formatAdmin(admin) });
     }
 
     const user = await db.collection("users").findOne(
@@ -262,20 +287,71 @@ router.get("/me", verifyAuth, async (req, res) => {
       return res.status(404).json({ message: "User account not found." });
     }
 
-    res.json({
-      user: {
-        id: user._id.toString(),
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        savedVideos: user.savedVideos || [],
-        courses: (user.courses || []).map(String),
-        accessAll: !!user.accessAll,
-      },
-    });
+    res.json({ user: formatUser(user) });
   } catch (error) {
     console.error("Auth/me error:", error);
     res.status(500).json({ message: "Could not fetch user profile." });
+  }
+});
+
+/**
+ * PATCH /api/auth/profile
+ * Updates the signed-in learner's or admin's display name and profile picture
+ */
+router.patch("/profile", verifyAuth, async (req, res) => {
+  try {
+    const { name, avatar } = req.body;
+    const updateFields = { updatedAt: new Date() };
+
+    if (name !== undefined) {
+      if (typeof name !== "string" || !name.trim()) {
+        return res.status(400).json({ message: "Display name is required." });
+      }
+      if (name.trim().length > 60) {
+        return res
+          .status(400)
+          .json({ message: "Display name must be 60 characters or fewer." });
+      }
+      updateFields.name = name.trim();
+    }
+
+    if (avatar !== undefined) {
+      if (!isValidAvatar(avatar)) {
+        return res.status(400).json({
+          message:
+            "Profile picture must be an uploaded image (PNG, JPEG, WebP or GIF) under 2 MB.",
+        });
+      }
+      updateFields.avatar = avatar || "";
+    }
+
+    if (Object.keys(updateFields).length === 1) {
+      return res
+        .status(400)
+        .json({ message: "Nothing to update. Send a name or avatar." });
+    }
+
+    const isAdmin = req.user.role === "admin";
+    const collection = isAdmin ? "admins" : "users";
+    const db = getDB();
+
+    const result = await db.collection(collection).findOneAndUpdate(
+      { _id: new ObjectId(req.user.id) },
+      { $set: updateFields },
+      { returnDocument: "after", projection: { password: 0 } }
+    );
+
+    if (!result) {
+      return res.status(404).json({ message: "Account not found." });
+    }
+
+    res.json({
+      message: "Profile updated successfully.",
+      user: isAdmin ? formatAdmin(result) : formatUser(result),
+    });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({ message: "Could not update profile." });
   }
 });
 

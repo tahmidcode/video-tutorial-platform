@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { loginAdmin } from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
 function AdminLogin() {
   const navigate = useNavigate();
+  const { login, logout } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,8 +17,12 @@ function AdminLogin() {
     setLoading(true);
 
     try {
-      const response = await loginAdmin({ email, password });
-      sessionStorage.setItem("adminToken", response.data.token);
+      const authUser = await login({ email, password });
+      if (authUser.role !== "admin") {
+        logout();
+        setError("This account does not have administrator access.");
+        return;
+      }
       navigate("/admin/dashboard");
     } catch (err) {
       setError(

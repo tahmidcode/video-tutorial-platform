@@ -46,13 +46,22 @@ Course access is enforced by the backend API, not only by the user interface.
 - Bookmark tutorials to a personal saved-videos list.
 - Responsive neumorphic UI with light/dark theme support.
 
-### Authentication
+### Authentication & Profiles
 
 - Learner registration and login with JWT authentication.
 - Separate administrator login with role-based authorisation.
 - Passwords hashed with bcrypt.
 - Automatic default-admin seeding on first server start.
 - Welcome email sent on registration (with a simulation mode when SMTP is not configured).
+- Learners and administrators can upload a profile picture and edit their display name from **My Profile**.
+- Profile pictures are compressed in the browser and stored in MongoDB, so they persist on Vercel and other serverless hosts.
+
+### White Labelling
+
+- Admins can rebrand the platform from **Admin → White Label**: application name, tagline, logo, and accent colour.
+- Branding is stored in MongoDB and applied instantly across the sidebar, navbar, page title, auth screens, and welcome emails.
+- Each buyer/client deployment can have its own branding without code changes.
+- `BRAND_NAME`, `BRAND_TAGLINE`, `BRAND_LOGO`, and `BRAND_ACCENT` provide deployment-level defaults before the first admin login.
 
 ---
 
@@ -143,6 +152,10 @@ Open `http://localhost:5173/admin` and use the `ADMIN_EMAIL` / `ADMIN_PASSWORD` 
 | `JWT_SECRET` | Secret used to sign JWT tokens | long random string |
 | `ADMIN_EMAIL` | Default administrator email | `admin@example.com` |
 | `ADMIN_PASSWORD` | Default administrator password | strong password |
+| `BRAND_NAME` | Default white-label platform name | `VidLearn` |
+| `BRAND_TAGLINE` | Default white-label tagline | `Learn. Build. Grow.` |
+| `BRAND_LOGO` | Optional default logo URL (admins can upload one in the UI) | `https://cdn.example.com/logo.png` |
+| `BRAND_ACCENT` | Optional default hex accent colour | `#b4532a` |
 | `VITE_API_URL` | API base URL used by the frontend (use `/api`) | `/api` |
 | `CORS_ORIGINS` | Comma-separated frontend origins allowed to call the API | `http://localhost:5173,https://your-frontend.example.com` |
 | `EMAIL_HOST` | SMTP host | `smtp.gmail.com` |

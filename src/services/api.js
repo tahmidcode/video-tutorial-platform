@@ -23,6 +23,14 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// ── Branding & Profile ──
+export const getBranding = () => api.get("/settings/branding");
+
+export const updateBranding = (branding) =>
+  api.put("/settings/branding", branding);
+
+export const updateProfile = (profile) => api.patch("/auth/profile", profile);
+
 // ── Videos & Categories ──
 export const getPublicStats = () => api.get("/videos/stats");
 

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useBranding } from "../context/BrandingContext";
 
 function Register() {
   const navigate = useNavigate();
   const { register } = useAuth();
+  const { brand } = useBranding();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -78,7 +80,8 @@ function Register() {
 
           <h1 className="nm-text text-2xl font-bold">Create Your Account</h1>
           <p className="nm-text-muted mt-2 text-sm">
-            Join VidLearn to bookmark tutorials and customize your learning experience
+            Join {brand.appName} to bookmark tutorials and customize your
+            learning experience
           </p>
         </div>
 

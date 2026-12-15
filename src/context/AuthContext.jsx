@@ -93,6 +93,14 @@ export function AuthProvider({ children }) {
     setToken(null);
   };
 
+  const updateUser = (updatedUser) => {
+    setUser((prev) => {
+      const merged = { ...prev, ...updatedUser };
+      sessionStorage.setItem("vidlearn_user", JSON.stringify(merged));
+      return merged;
+    });
+  };
+
   const toggleSave = async (videoId) => {
     if (!user) return false;
 
@@ -134,6 +142,7 @@ export function AuthProvider({ children }) {
         login,
         register,
         logout,
+        updateUser,
         toggleSave,
         isSaved,
       }}

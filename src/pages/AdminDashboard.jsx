@@ -143,15 +143,18 @@ function AdminDashboard() {
           </p>
         </button>
 
-        <div className="nm-raised rounded-xl p-6">
+        <button
+          onClick={() => navigate("/admin/branding")}
+          className="nm-raised rounded-xl p-6 text-left transition hover:-translate-y-0.5"
+        >
           <div className="nm-bg-blue-soft nm-text-blue mb-4 flex h-12 w-12 items-center justify-center rounded-xl">
-            <i className="bi bi-grid text-2xl" />
+            <i className="bi bi-palette text-2xl" />
           </div>
-          <h2 className="nm-text text-xl font-semibold">Categories</h2>
+          <h2 className="nm-text text-xl font-semibold">White Label</h2>
           <p className="nm-text-muted mt-2 text-sm">
-            Organize your tutorials into categories.
+            Rebrand the platform with your name, logo and colour.
           </p>
-        </div>
+        </button>
       </div>
     </div>
   );

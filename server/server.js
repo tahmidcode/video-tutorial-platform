@@ -12,10 +12,13 @@ const videoRoutes = require("./routes/videoRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
 const userRoutes = require("./routes/userRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
+const { router: settingsRoutes } = require("./routes/settingsRoutes");
 
 const app = express();
 
-app.use(express.json());
+// Avatars and logos are stored as compressed data URLs, so allow a larger
+// JSON payload than Express' 100kb default.
+app.use(express.json({ limit: "4mb" }));
 app.get("/", (req, res) => {
     res.json({ message: "Video Tutorial API is running" });
 });
@@ -109,6 +112,7 @@ for (const prefix of ["/api", ""]) {
   app.use(`${prefix}/categories`, categoryRoutes);
   app.use(`${prefix}/user`, userRoutes);
   app.use(`${prefix}/upload`, uploadRoutes);
+  app.use(`${prefix}/settings`, settingsRoutes);
 }
 
 const PORT = process.env.PORT || 4000;

@@ -7,6 +7,7 @@ import {
 
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
+import { BrandingProvider } from "./context/BrandingContext";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -21,6 +22,8 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AddVideo from "./pages/AddVideo";
 import ManageVideos from "./pages/ManageVideos";
 import AdminUsers from "./pages/AdminUsers";
+import Profile from "./pages/Profile";
+import BrandingSettings from "./pages/BrandingSettings";
 
 function Layout() {
   return (
@@ -40,33 +43,40 @@ function Layout() {
 function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/library" element={<Library />} />
-              <Route path="/saved" element={<SavedVideos />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/admin" element={<AdminLogin />} />
+      <BrandingProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Dashboard />} />
+                <Route path="/library" element={<Library />} />
+                <Route path="/saved" element={<SavedVideos />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/admin" element={<AdminLogin />} />
 
-              <Route element={<ProtectedRoute />}>
-                <Route
-                  path="/admin/dashboard"
-                  element={<AdminDashboard />}
-                />
-                <Route path="/admin/add-video" element={<AddVideo />} />
-                <Route
-                  path="/admin/manage-videos"
-                  element={<ManageVideos />}
-                />
-                <Route path="/admin/users" element={<AdminUsers />} />
+                <Route element={<ProtectedRoute />}>
+                  <Route
+                    path="/admin/dashboard"
+                    element={<AdminDashboard />}
+                  />
+                  <Route path="/admin/add-video" element={<AddVideo />} />
+                  <Route
+                    path="/admin/manage-videos"
+                    element={<ManageVideos />}
+                  />
+                  <Route path="/admin/users" element={<AdminUsers />} />
+                  <Route
+                    path="/admin/branding"
+                    element={<BrandingSettings />}
+                  />
+                </Route>
               </Route>
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </AuthProvider>
+            </Routes>
+          </BrowserRouter>
+        </AuthProvider>
+      </BrandingProvider>
     </ThemeProvider>
   );
 }

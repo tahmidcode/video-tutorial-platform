@@ -2,12 +2,14 @@ import { useState, useRef, useEffect } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useAuth } from "../context/AuthContext";
+import { useBranding } from "../context/BrandingContext";
 
 function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { brand } = useBranding();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -23,8 +25,10 @@ function Navbar() {
     "/admin/dashboard": "Admin Dashboard",
     "/admin/add-video": "Add Video",
     "/admin/manage-videos": "Manage Videos",
+    "/admin/branding": "White Label",
+    "/profile": "My Profile",
   };
-  const title = pageTitle[location.pathname] || "VidLearn";
+  const title = pageTitle[location.pathname] || brand.appName;
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -54,7 +58,7 @@ function Navbar() {
   return (
     <header className="nm-navbar flex flex-wrap items-center justify-between gap-4 px-5 py-4 md:px-8 relative z-30">
       <div>
-        <p className="nm-text-muted text-xs">Welcome to VidLearn</p>
+        <p className="nm-text-muted text-xs">Welcome to {brand.appName}</p>
         <h1 className="nm-text mt-1 text-xl font-bold">{title}</h1>
       </div>
 
@@ -93,10 +97,18 @@ function Navbar() {
               className="flex items-center gap-2 rounded-xl p-1 transition hover:opacity-90 cursor-pointer"
             >
               <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl font-bold text-white shadow-md text-sm"
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl font-bold text-white shadow-md text-sm"
                 style={{ backgroundColor: "var(--nm-accent)" }}
               >
-                {avatarInitial}
+                {user.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt={user.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  avatarInitial
+                )}
               </div>
               <div className="hidden text-left md:block">
                 <p className="nm-text text-xs font-semibold leading-none">{user.name}</p>
@@ -115,6 +127,15 @@ function Navbar() {
 
                 <div className="py-1">
                   <Link
+                    to="/profile"
+                    onClick={() => setDropdownOpen(false)}
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs nm-text-secondary hover:nm-bg-accent-soft hover:nm-text-accent transition"
+                  >
+                    <i className="bi bi-person-fill" />
+                    My Profile
+                  </Link>
+
+                  <Link
                     to="/saved"
                     onClick={() => setDropdownOpen(false)}
                     className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs nm-text-secondary hover:nm-bg-accent-soft hover:nm-text-accent transition"
@@ -124,14 +145,24 @@ function Navbar() {
                   </Link>
 
                   {isAdmin && (
-                    <Link
-                      to="/admin/dashboard"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs nm-text-secondary hover:nm-bg-accent-soft hover:nm-text-accent transition"
-                    >
-                      <i className="bi bi-shield-lock-fill" />
-                      Admin Dashboard
-                    </Link>
+                    <>
+                      <Link
+                        to="/admin/dashboard"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs nm-text-secondary hover:nm-bg-accent-soft hover:nm-text-accent transition"
+                      >
+                        <i className="bi bi-shield-lock-fill" />
+                        Admin Dashboard
+                      </Link>
+                      <Link
+                        to="/admin/branding"
+                        onClick={() => setDropdownOpen(false)}
+                        className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs nm-text-secondary hover:nm-bg-accent-soft hover:nm-text-accent transition"
+                      >
+                        <i className="bi bi-palette-fill" />
+                        White Label Settings
+                      </Link>
+                    </>
                   )}
                 </div>
 
